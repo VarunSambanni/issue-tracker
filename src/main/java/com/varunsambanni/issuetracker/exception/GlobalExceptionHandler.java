@@ -41,5 +41,18 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
     }
 
+    @ExceptionHandler(TagNotFoundException.class)
+    public ResponseEntity<ApiErrorResponse> handleTagNotFound(
+            TagNotFoundException exception
+    ){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(new ApiErrorResponse(exception.getMessage()));
+    }
+
+    @ExceptionHandler(DuplicateTagException.class)
+    public ResponseEntity<ApiErrorResponse> handleDuplicateTag(
+            DuplicateTagException exception
+    ){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(new ApiErrorResponse((exception.getMessage())));
+    }
 }
 
