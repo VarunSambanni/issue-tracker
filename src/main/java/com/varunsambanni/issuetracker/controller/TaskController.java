@@ -66,4 +66,28 @@ public class TaskController {
         taskService.deleteTask(projectId, taskId);
         return ResponseEntity.noContent().build();
     }
+
+    @PutMapping("/{taskId}/tags/{tagId}")
+    public TaskResponse addTagToTask(
+            @PathVariable Long projectId,
+            @PathVariable Long taskId,
+            @PathVariable Long tagId
+    ){
+        return taskService.addTagToTask(projectId, taskId, tagId) ;
+    }
+
+    @DeleteMapping("/{taskId}/tags/{tagId}")
+    public ResponseEntity<Void> removeTagFromTask(
+            @PathVariable Long projectId,
+            @PathVariable Long taskId,
+            @PathVariable Long tagId
+    ){
+        taskService.removeTagFromTask(
+                projectId,
+                taskId,
+                tagId
+        );
+        return ResponseEntity.noContent().build();
+    }
+
 }

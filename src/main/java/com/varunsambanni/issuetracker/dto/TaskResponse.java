@@ -5,6 +5,7 @@ import com.varunsambanni.issuetracker.entity.TaskStatus;
 
 
 import java.time.LocalDate;
+import java.util.Set;
 
 public record TaskResponse(
         Long id,
@@ -13,6 +14,7 @@ public record TaskResponse(
         String description,
         TaskStatus status,
         TaskPriority priority,
-        LocalDate dueDate
+        LocalDate dueDate,
+        Set<TagResponse> tags
 ) {
 }

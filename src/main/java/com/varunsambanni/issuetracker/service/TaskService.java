@@ -12,7 +12,14 @@ import com.varunsambanni.issuetracker.repository.TaskRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.varunsambanni.issuetracker.dto.TagResponse;
+import com.varunsambanni.issuetracker.entity.Tag;
+import com.varunsambanni.issuetracker.exception.TagNotFoundException;
+import com.varunsambanni.issuetracker.repository.TagRepository;
+
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.Set;
 
 @Service
 @Transactional(readOnly = true)
@@ -20,11 +27,13 @@ public class TaskService {
 
     private final TaskRepository taskRepository;
     private final ProjectRepository projectRepository;
+    private final TagRepository tagRepository;
 
     public TaskService(TaskRepository taskRepository,
-                       ProjectRepository projectRepository){
+                       ProjectRepository projectRepository, TagRepository tagRepository){
         this.taskRepository = taskRepository;
         this.projectRepository = projectRepository;
+        this.tagRepository = tagRepository;
     }
 
     public List<TaskResponse> getTasksForProject(Long projectId){
@@ -104,6 +113,8 @@ public class TaskService {
     }
 
     private TaskResponse toResponse(Task task) {
+        Set<TagResponse> tags = task.getTags().stream().map(tag -> new TagResponse(tag.getId(), tag.getName())).collect(Collectors.toSet()) ;
+
         return new TaskResponse(
                 task.getId(),
                 task.getProject().getId(),
@@ -111,8 +122,27 @@ public class TaskService {
                 task.getDescription(),
                 task.getStatus(),
                 task.getPriority(),
-                task.getDueDate()
+                task.getDueDate(),
+                tags
         );
     }
 
+    @Transactional
+    public TaskResponse addTagToTask(Long projectId, Long taskId, Long tagId){
+        Task task = findTask(projectId, taskId);
+        Tag tag = findTag(tagId);
+        task.addTag(tag) ;
+        return toResponse(task);
+    }
+
+    @Transactional
+    public void removeTagFromTask(Long projectId, Long taskId, Long tagId) {
+        Task task = findTask(projectId, taskId);
+        Tag tag = findTag(tagId);
+        task.removeTag(tag);
+    }
+
+    private Tag findTag(Long tagId) {
+        return tagRepository.findById(tagId).orElseThrow(() -> new TagNotFoundException(tagId)) ;
+    }
 }
