@@ -18,6 +18,8 @@ import com.varunsambanni.issuetracker.exception.TagNotFoundException;
 import com.varunsambanni.issuetracker.repository.TagRepository;
 
 import java.util.List;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
 import java.util.stream.Collectors;
 import java.util.Set;
 
@@ -36,12 +38,10 @@ public class TaskService {
         this.tagRepository = tagRepository;
     }
 
-    public List<TaskResponse> getTasksForProject(Long projectId){
+    public Page<TaskResponse> getTasksForProject(Long projectId, Pageable pageable){
         findProject(projectId);
 
-        return taskRepository.findAllByProject_Id(projectId)
-                .stream().map(this::toResponse)
-                .toList();
+        return taskRepository.findAllByProject_Id(projectId, pageable).map(this::toResponse);
     }
 
     public TaskResponse getTask(Long projectId, Long taskId){

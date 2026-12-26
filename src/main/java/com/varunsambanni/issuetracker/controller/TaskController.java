@@ -5,6 +5,7 @@ import com.varunsambanni.issuetracker.dto.TaskResponse;
 import com.varunsambanni.issuetracker.dto.UpdateTaskRequest;
 import com.varunsambanni.issuetracker.service.TaskService;
 import jakarta.validation.Valid;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -17,6 +18,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
+import org.springframework.data.web.PageableDefault;
 
 @RestController
 @RequestMapping("/api/projects/{projectId}/tasks")
@@ -28,8 +32,8 @@ public class TaskController {
     }
 
     @GetMapping
-    public List<TaskResponse> getTasksForProject(@PathVariable Long projectId) {
-        return taskService.getTasksForProject(projectId);
+    public Page<TaskResponse> getTasksForProject(@PathVariable Long projectId, @PageableDefault (size =10, sort="id") Pageable pageable ) {
+        return taskService.getTasksForProject(projectId, pageable);
     }
 
     @GetMapping("/{taskId}")
