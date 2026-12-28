@@ -3,17 +3,17 @@ package com.varunsambanni.issuetracker.service;
 import com.varunsambanni.issuetracker.dto.CreateTaskRequest;
 import com.varunsambanni.issuetracker.dto.TaskResponse;
 import com.varunsambanni.issuetracker.dto.UpdateTaskRequest;
-import com.varunsambanni.issuetracker.entity.Project;
-import com.varunsambanni.issuetracker.entity.Task;
+import com.varunsambanni.issuetracker.entity.*;
 import com.varunsambanni.issuetracker.exception.ProjectNotFoundException;
 import com.varunsambanni.issuetracker.exception.TaskNotFoundException;
 import com.varunsambanni.issuetracker.repository.ProjectRepository;
 import com.varunsambanni.issuetracker.repository.TaskRepository;
+import com.varunsambanni.issuetracker.repository.specification.TaskSpecifications;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.varunsambanni.issuetracker.dto.TagResponse;
-import com.varunsambanni.issuetracker.entity.Tag;
 import com.varunsambanni.issuetracker.exception.TagNotFoundException;
 import com.varunsambanni.issuetracker.repository.TagRepository;
 
@@ -38,10 +38,24 @@ public class TaskService {
         this.tagRepository = tagRepository;
     }
 
-    public Page<TaskResponse> getTasksForProject(Long projectId, Pageable pageable){
+    public Page<TaskResponse> getTasksForProject(Long projectId, TaskStatus status, TaskPriority priority, String title, Pageable pageable){
         findProject(projectId);
+        Specification<Task> specification = TaskSpecifications.belongsToProject(projectId);
 
-        return taskRepository.findAllByProject_Id(projectId, pageable).map(this::toResponse);
+        if (status != null){
+            specification = specification.and(TaskSpecifications.hasStatus(status)) ;
+        }
+
+        if (priority != null){
+            specification = specification.and(TaskSpecifications.hasPriority(priority)) ;
+        }
+
+        if (title != null && !title.isBlank()){
+            specification = specification.and(TaskSpecifications.titleContains(title.trim())) ;
+        }
+
+        return taskRepository.findAll(specification, pageable).map(this::toResponse) ;
+
     }
 
     public TaskResponse getTask(Long projectId, Long taskId){

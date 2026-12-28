@@ -3,19 +3,15 @@ package com.varunsambanni.issuetracker.controller;
 import com.varunsambanni.issuetracker.dto.CreateTaskRequest;
 import com.varunsambanni.issuetracker.dto.TaskResponse;
 import com.varunsambanni.issuetracker.dto.UpdateTaskRequest;
+import com.varunsambanni.issuetracker.entity.TaskPriority;
+import com.varunsambanni.issuetracker.entity.TaskStatus;
 import com.varunsambanni.issuetracker.service.TaskService;
+import org.springframework.web.bind.annotation.RequestParam;
 import jakarta.validation.Valid;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import org.springframework.data.domain.Pageable;
@@ -32,8 +28,9 @@ public class TaskController {
     }
 
     @GetMapping
-    public Page<TaskResponse> getTasksForProject(@PathVariable Long projectId, @PageableDefault (size =10, sort="id") Pageable pageable ) {
-        return taskService.getTasksForProject(projectId, pageable);
+    public Page<TaskResponse> getTasksForProject(@PathVariable Long projectId, @PageableDefault (size =10, sort="id") Pageable pageable, @RequestParam(required = false) TaskStatus status,
+                                                 @RequestParam(required = false)TaskPriority priority, @RequestParam(required = false) String title) {
+        return taskService.getTasksForProject(projectId, status, priority, title, pageable);
     }
 
     @GetMapping("/{taskId}")
