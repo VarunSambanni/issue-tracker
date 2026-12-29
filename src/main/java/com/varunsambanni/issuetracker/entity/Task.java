@@ -20,7 +20,7 @@ import java.util.Set;
 
 @Entity
 @Table(name = "tasks")
-public class Task {
+public class Task extends AuditableEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
