@@ -60,7 +60,7 @@ public class ProjectService {
     }
 
     private ProjectResponse toResponse(Project project){
-        return new ProjectResponse(project.getId(), project.getName(), project.getDescription());
+        return new ProjectResponse(project.getId(), project.getName(), project.getDescription(), project.getCreatedAt(), project.getUpdatedAt());
     }
 
 }

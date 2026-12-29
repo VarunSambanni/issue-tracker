@@ -141,7 +141,9 @@ public class TaskService {
                 task.getStatus(),
                 task.getPriority(),
                 task.getDueDate(),
-                tags
+                tags,
+                task.getCreatedAt(),
+                task.getUpdatedAt()
         );
     }
 

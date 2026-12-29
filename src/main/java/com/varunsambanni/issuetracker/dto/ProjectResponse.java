@@ -1,4 +1,6 @@
 package com.varunsambanni.issuetracker.dto;
 
-public record ProjectResponse (Long id, String name, String description){
+import java.time.Instant;
+
+public record ProjectResponse (Long id, String name, String description, Instant createdAt, Instant updatedAt){
 }
