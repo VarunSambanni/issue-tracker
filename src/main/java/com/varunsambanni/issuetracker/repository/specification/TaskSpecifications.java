@@ -29,5 +29,12 @@ public class TaskSpecifications {
         return (root, query, criteriaBuilder) -> criteriaBuilder.like(criteriaBuilder.lower(root.get("title")), pattern) ;
     }
 
+    public static Specification<Task> hasTag(Long tagId){
+        return (root, query, criteriaBuilder) -> {
+            query.distinct(true) ;
+            return criteriaBuilder.equal(root.join("tags").get("id"), tagId);
+        };
+    }
+
 
 }

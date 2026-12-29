@@ -38,7 +38,7 @@ public class TaskService {
         this.tagRepository = tagRepository;
     }
 
-    public Page<TaskResponse> getTasksForProject(Long projectId, TaskStatus status, TaskPriority priority, String title, Pageable pageable){
+    public Page<TaskResponse> getTasksForProject(Long projectId, TaskStatus status, TaskPriority priority, String title, Long tagId, Pageable pageable){
         findProject(projectId);
         Specification<Task> specification = TaskSpecifications.belongsToProject(projectId);
 
@@ -52,6 +52,10 @@ public class TaskService {
 
         if (title != null && !title.isBlank()){
             specification = specification.and(TaskSpecifications.titleContains(title.trim())) ;
+        }
+
+        if (tagId != null){
+            specification = specification.and(TaskSpecifications.hasTag(tagId));
         }
 
         return taskRepository.findAll(specification, pageable).map(this::toResponse) ;

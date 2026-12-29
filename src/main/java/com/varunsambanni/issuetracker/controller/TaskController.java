@@ -29,8 +29,8 @@ public class TaskController {
 
     @GetMapping
     public Page<TaskResponse> getTasksForProject(@PathVariable Long projectId, @PageableDefault (size =10, sort="id") Pageable pageable, @RequestParam(required = false) TaskStatus status,
-                                                 @RequestParam(required = false)TaskPriority priority, @RequestParam(required = false) String title) {
-        return taskService.getTasksForProject(projectId, status, priority, title, pageable);
+                                                 @RequestParam(required = false)TaskPriority priority, @RequestParam(required = false) String title, @RequestParam(required = false)Long tagId) {
+        return taskService.getTasksForProject(projectId, status, priority, title, tagId, pageable);
     }
 
     @GetMapping("/{taskId}")
