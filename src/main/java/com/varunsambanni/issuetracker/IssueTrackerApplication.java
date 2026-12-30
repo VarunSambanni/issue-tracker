@@ -9,7 +9,6 @@ import org.springframework.data.web.config.EnableSpringDataWebSupport;
         pageSerializationMode =
                 EnableSpringDataWebSupport.PageSerializationMode.VIA_DTO
 )
-@EnableJpaAuditing
 @SpringBootApplication
 public class IssueTrackerApplication {
 
