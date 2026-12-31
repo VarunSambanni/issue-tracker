@@ -1,3 +1,19 @@
+management:
+  endpoints:
+      web:
+        exposure:
+          include: health,info,metrics
+
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: Issue Tracker
+    description: REST API for managing projects and tasks
+    version: 0.0.1-SNAPSHOT
+
 spring:
   application:
     name: issue-tracker
